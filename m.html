@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Open match · QricOn</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      (function () {
+        var id = new URLSearchParams(window.location.search).get('id');
+        if (!id) return;
+        var safeId = encodeURIComponent(id);
+        var appUrl = 'qricon://match/' + safeId;
+        var intentUrl =
+          'intent://match/' +
+          safeId +
+          '#Intent;scheme=qricon;package=com.qricon.app;end';
+        var android = /Android/i.test(navigator.userAgent);
+        var target = android ? intentUrl : appUrl;
+        window.__qriconOpenUrl = target;
+        window.addEventListener('DOMContentLoaded', function () {
+          var link = document.getElementById('open-app');
+          if (link) link.href = target;
+        });
+        setTimeout(function () {
+          window.location.href = target;
+        }, 80);
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="index.html" aria-label="QricOn home">
+          <img class="brand-logo" src="logo.svg" alt="QricOn" />
+        </a>
+      </div>
+    </header>
+    <main class="wrap doc">
+      <h1>Open this match in QricOn</h1>
+      <p>If the app does not open automatically, tap the button below.</p>
+      <p><a id="open-app" class="secondary" href="qricon://">Open in the QricOn app</a></p>
+    </main>
+  </body>
+</html>
